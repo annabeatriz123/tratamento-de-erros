@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Simulador Bancário</title>
+</head>
+
+<body>
+    <h2>Simulador de conta bancária</h2>
+    <p>Saldo atual: <span id="saldo">1000</span> reais</p>
+    <label>valor do saque: <input type="number" id="saque"></label>
+    <button onclick="sacar()">sacar</button>
+    <p id="mensagem"></p>
+
+<script>
+    let saldo = 1000;
+    class saldoinsuficienteerror extends error {
+        constructor(message) {
+            super(message);
+            this.name = "saldoinsuficienteerror";
+        }
+    }
+function sacar() {
+    const valor = parseFloat(document.getElementById("saque").value);
+    const mensagem = document.getElementById("mensagem");
+
+try {
+    if (valor <= 0) {
+        throw new error("O valor do saque deve ser positivo.");
+    }
+
+    if (valor > saldo) {
+        throw new saldoinsuficienteerror("erro: saldo insuficiente para esse saque.");
+    }
+
+    saldo -= valor;
+    document.getElementById("saldo").innerText = saldo;
+    mensagem.innerText = "saque realizado com sucesso!";
+    } catch (erro) {
+    mensagem.innerText = erro.message;
+    }
+  }
+  </script>
+</body>
+</html>
